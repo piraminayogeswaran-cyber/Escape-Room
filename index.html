@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11110f" />
+    <title>The Midnight Study | Escape Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="room-scene" aria-label="Inside Blackwood Manor">
+        <div id="scene-photo" class="scene-photo">
+          <div id="hotspot-layer" class="hotspot-layer" aria-label="Things to inspect"></div>
+        </div>
+        <div class="scene-caption"><span class="caption-dot" aria-hidden="true"></span><span id="scene-caption-text">The old study · 11:47 PM</span></div>
+      </section>
+
+      <nav class="look-controls" aria-label="Look around the room">
+        <button type="button" data-move="up" aria-label="Look up" title="Look up (W or up arrow)">↑</button>
+        <button type="button" data-move="left" aria-label="Look left" title="Look left (A or left arrow)">←</button>
+        <button type="button" data-move="reset" aria-label="Reset view" title="Reset view (0)">↺</button>
+        <button type="button" data-move="right" aria-label="Look right" title="Look right (D or right arrow)">→</button>
+        <button type="button" data-move="down" aria-label="Look down" title="Look down (S or down arrow)">↓</button>
+        <button type="button" data-move="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <button type="button" data-move="zoom-out" aria-label="Zoom out" title="Zoom out (-)">−</button>
+        <span>DRAG TO LOOK · W A S D · SCROLL TO ZOOM</span>
+      </nav>
+
+      <div class="timer-chip" aria-label="Time remaining">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"></path></svg>
+        <span id="timer">15:00</span>
+      </div>
+      <label class="language-picker">
+        <span id="language-label">Language</span>
+        <select id="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </label>
+
+      <aside class="inventory-panel" aria-label="Inventory and progress">
+        <button id="corner-menu-toggle" class="corner-menu-toggle" type="button" aria-label="Open manor menu" aria-expanded="false" aria-controls="inventory-content" title="Open manor menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 5.5v12M8 7h8M8 11h8M8 15h5"></path></svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <div id="inventory-content" class="inventory-content">
+          <button id="story-button" class="story-button" type="button" aria-label="Open the story journal" title="The story so far">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 5.5v12M8 7h8M8 11h8M8 15h5"></path></svg>
+            <span>Story journal</span>
+          </button>
+          <button id="results-button" class="story-button results-button" type="button" aria-label="View saved player results">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-4M13 16V8M18 16V4"></path></svg>
+            <span>Player results</span>
+          </button>
+          <div class="inventory-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"></rect><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"></path></svg><h2>Pockets</h2></div>
+          <ul id="inventory-list"></ul>
+          <ol id="progress-list" class="mission-progress" aria-label="Rooms">
+            <li class="active"><span>01</span> Study</li>
+            <li><span>02</span> Library</li>
+            <li><span>03</span> Exit</li>
+          </ol>
+          <button id="restart-btn" class="restart-button" type="button" aria-label="Start over" title="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6.5L20 12M4 17v-5h5m10.2 3A7.5 7.5 0 0 1 6 17.5L4 12"></path></svg><span>Start over</span></button>
+        </div>
+      </aside>
+
+      <main class="game-panel">
+        <header class="room-topbar">
+          <span id="room-number" class="room-number">Room 1</span>
+          <h1 id="room-title">The Study</h1>
+          <span id="game-status" class="game-status">In progress</span>
+        </header>
+        <p id="room-description" class="room-description"></p>
+        <section class="puzzle-area" aria-label="Clue and keypad">
+          <div class="puzzle-heading">
+            <div><p id="puzzle-eyebrow" class="eyebrow">On the desk</p><h2 id="puzzle-title">A note, in a hurried hand</h2></div>
+            <button id="hint-btn" class="hint-button" type="button" aria-label="Get a hint for this puzzle" title="Get a hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.2 14.5A7 7 0 1 1 15.8 14.5c-1 .7-1.6 1.5-1.8 2.5h-4c-.2-1-.8-1.8-1.8-2.5Z"></path><path d="M12 4v1M5 11H4M20 11h-1"></path></svg>
+              <span id="hint-tooltip" class="hint-tooltip">Get a hint</span>
+            </button>
+          </div>
+          <div id="clue-box" class="clue-box"></div>
+          <div id="puzzle-container" class="puzzle-container"></div>
+        </section>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </main>
+
+      <button id="show-puzzle" class="show-puzzle" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 5.5v12M8 7h8M8 11h8M8 15h5"></path></svg>
+        <span>Show puzzle</span>
+      </button>
+      <div id="explore-toast" class="explore-toast" aria-live="polite"></div>
+
+      <section id="story-modal" class="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-title" aria-describedby="story-intro" hidden>
+        <div class="story-card">
+          <button id="story-close" class="story-close" type="button" aria-label="Close story journal">×</button>
+          <p id="story-kicker" class="story-kicker">A Blackwood Manor mystery</p>
+          <h2 id="story-title">Before the storm</h2>
+          <p id="story-intro">For three generations, the Blackwood family kept one room locked: the room where Mara Blackwood vanished on the night the clock stopped at 11:47. The house was abandoned soon after. Last week, a letter arrived in your name, written in a hand that has been dead for a century: “She is still waiting. Come before midnight.”</p>
+          <p id="story-hook" class="story-hook">Now the front door is locked behind you. Somewhere in the house, a clock has begun to tick.</p>
+          <p id="story-instructions" class="story-instructions">Drag the room to look around. Use the arrows or W/A/S/D to pan, and scroll or use +/− to zoom. Move the pointer across the room to find things to inspect. The puzzle panel hides while you explore.</p>
+          <div id="journal-notes" class="journal-notes"></div>
+          <button id="story-continue" class="story-continue" type="button">Enter the manor</button>
+        </div>
+      </section>
+
+      <section id="results-modal" class="story-modal" role="dialog" aria-modal="true" aria-labelledby="results-title" hidden>
+        <div class="story-card results-card">
+          <button id="results-close" class="story-close" type="button" aria-label="Close player results">×</button>
+          <p id="results-kicker" class="story-kicker">Saved on this device</p>
+          <h2 id="results-title">Player results</h2>
+          <p id="results-note" class="results-note">Completed, timed-out, and restarted games are recorded in this browser only.</p>
+          <p id="results-save-error" class="results-error" aria-live="assertive" hidden></p>
+          <p id="results-summary" class="results-summary"></p>
+          <div id="results-list" class="results-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
